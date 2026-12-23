@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <div class="desktop-caption"><span><span aria-hidden="true">▦</span> PERSONAL WORKSPACE</span><span>Backend / AI</span></div>
+  <div class="desktop-grid">
+    <section class="window welcome" id="hero" aria-labelledby="welcome-title">
+      {% include "includes/window-bar.html" with label="welcome.txt" tone="tone-blue" %}
+      <div class="welcome-grid">
+        <div class="welcome-copy">
+          <h1 id="welcome-title">Nitin<br>Daswani<span>.</span></h1>
+          <p class="role">Python Backend Developer<br>&amp; AI Engineer</p>
+          <p class="intro">I build Django applications, APIs, and AI tools. Explore the projects to see how they work.</p>
+          <div class="actions">
+            <a class="button button-yellow" href="{% url 'projects' %}">Explore work <span aria-hidden="true">↗</span></a>
+            <a class="button button-paper" href="{% url 'resume' %}" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+        <div class="portrait-column">
+          <figure class="portrait">
+            <img src="{% static 'art/developer-avatar.webp' %}" alt="Comic-style avatar of a developer holding a laptop" width="640" height="640" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+      <div class="welcome-status"><span><span class="status-pip" aria-hidden="true"></span> PYTHON / DJANGO / AI</span><a href="{% url 'about' %}">More about me <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="window featured" id="projects" aria-labelledby="featured-title">
+      {% include "includes/window-bar.html" with label="projects/" tone="tone-lilac" %}
+      <div class="featured-content">
+        <h2 id="featured-title">Selected work<span>.</span></h2>
+        <div class="work-list">
+          {% for project in featured %}
+            {% if project.slug %}
+            <a class="work-item" href="{% url 'project_detail' project.slug %}">
+              <span class="work-thumb">{% include "includes/project-image.html" %}</span>
+              <span class="work-label"><strong>{{ project.display_title }}</strong><small>{{ project.summary|default:project.category }}</small></span>
+              <span class="work-arrow" aria-hidden="true">↗</span>
+            </a>
+            {% endif %}
+          {% empty %}
+            <p>Project case studies are coming soon.</p>
+          {% endfor %}
+        </div>
+        <a class="text-link featured-all" href="{% url 'projects' %}">Browse all projects <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section id="story" class="window home-profile" aria-labelledby="story-title">
+    {% include "includes/window-bar.html" with label="profile.md" tone="tone-mint" %}
+    <div class="panel-body">
+      <h2 id="story-title">About me<span>.</span></h2>
+      <p>I’m based in Jodhpur and pursuing an MCA in Artificial Intelligence &amp; Data Science. My projects cover database-backed workflows, computer vision, and AI assistants.</p>
+      {% include "includes/journey.html" %}
+    </div>
+  </section>
+  <div class="utility-grid">
+    <section class="window" id="ask-nitin" aria-labelledby="ask-shortcut-title">
+      {% include "includes/window-bar.html" with label="ask-nitin" tone="tone-lilac" %}
+      <div class="panel-body">
+        <h2 id="ask-shortcut-title">Ask Nitin<span>.</span></h2>
+        <p>Ask the portfolio assistant about a project, the stack, or my experience.</p>
+        <a class="button button-paper" href="{% url 'ask' %}">Open assistant <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="window" id="contact" aria-labelledby="contact-shortcut-title">
+      {% include "includes/window-bar.html" with label="contact" tone="tone-pink" %}
+      <div class="panel-body">
+        <h2 id="contact-shortcut-title">Get in touch<span>.</span></h2>
+        <p>For backend and AI roles, collaborations, or questions about the work.</p>
+        <a class="button button-paper" href="{% url 'contact' %}">Contact me <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,728 @@
+[
+  {
+    "model": "core.project",
+    "pk": 16,
+    "fields": {
+      "title": "VisionVote — Secure Face Recognition Voting System",
+      "description": "An academic Django voting prototype that combines voter verification, election eligibility, ballot recording, and results reporting. The project explores how to keep identity checks and the election’s data rules in separate parts of the application.",
+      "image": "",
+      "tech_stack": "Python, Django, dlib, OpenCV, MediaPipe, Docker, Railway",
+      "link": null,
+      "category": "AI / CV / Security",
+      "github_link": "https://github.com/nitindaswani/VisionVote",
+      "slug": "visionvote",
+      "short_title": "VisionVote",
+      "summary": "A Django voting prototype with facial verification.",
+      "problem": "Design a voting workflow in which registered voters see the elections they are eligible for, verify their identity before accessing the ballot, and record one vote per election. Administrators need a separate workspace to manage elections and candidates, and results need to stay hidden until voting ends.",
+      "approach": "A database uniqueness constraint on the voter and election pair protects the one-vote rule even when multiple requests arrive. The application also checks election eligibility and candidate assignment. These are separate rules from facial matching.\n\nThe Railway deployment used a Docker build with the native tooling needed by dlib. Docker Compose defined persistent storage for the database and media, allowing the application container and its data to have separate lifecycles.",
+      "outcome": "The prototype connects verified voter access, ballot submission, administrator workflows, and post-election reporting in one application. The deployment demonstrated that the native computer vision dependencies could run in the containerized web stack.",
+      "featured": true,
+      "sort_order": 10,
+      "artwork": "visionvote",
+      "architecture": "Seven Django apps split responsibilities across accounts, elections, candidates, voting, results, adminpanel, and core. Accounts manages voter registration, email verification, and face profiles. Elections records the voting window and central or state scope. An ElectionCandidate relationship assigns candidates to a particular election, while Vote records the voter, election, and candidate.\n\nThe browser uses MediaPipe Face Mesh for camera and blink interaction. On the server, OpenCV and the face_recognition package backed by dlib produce and compare face encodings. The enrolled face profile stores a numerical encoding.",
+      "workflow": "Voters register with email verification and enroll a face profile. During sign-in, the application uses the voter ID, an email one-time password (OTP), and a face comparison before starting the voter session. The dashboard filters available elections by time window and by state for state elections.\n\nThe ballot lists candidates assigned to the election. On submission, Django validates the ballot and saves the vote. A confirmation email follows a successful vote. After an election ends, the results app counts votes by candidate, displays totals and percentages, and provides a CSV export.",
+      "tradeoffs": "This is an academic prototype. For a higher-assurance design, ballot privacy would need a different data model because the prototype links a vote to a voter. A real deployment would also require independent election security and accessibility review, controlled evaluation of biometric accuracy and liveness, and explicit consent and retention policies."
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 17,
+    "fields": {
+      "title": "Face Recognition System",
+      "description": "A local OpenCV attendance prototype that enrolls labeled face samples, trains an LBPH recognizer, and records one attendance entry per recognized person per day.",
+      "image": "",
+      "tech_stack": "Python, OpenCV, OpenCV contrib, Haar Cascades, LBPH, NumPy, SQLite, CSV",
+      "link": null,
+      "category": "AI / CV",
+      "github_link": "",
+      "slug": "face-recognition",
+      "short_title": "Face Recognition System",
+      "summary": "An OpenCV desktop prototype for face-based attendance.",
+      "problem": "Explore the full workflow behind camera-based attendance on a desktop: collect labeled samples, train a recognizer, identify enrolled people from a live webcam, and produce a simple daily attendance log.",
+      "approach": "The prototype keeps model training, identity lookup, and attendance storage separate. LBPH and Haar detection run locally with a webcam, allowing the entire demo to work without a hosted model or web service. The recognition loop shows feedback for an attendance entry and avoids repeatedly writing an entry while the same face remains on screen.",
+      "outcome": "Delivered a working enrollment-to-attendance demonstration with a saved OpenCV model and timestamped CSV output. It demonstrates a classical computer vision pipeline that is distinct from the face-encoding approach used by VisionVote.",
+      "sort_order": 40,
+      "featured": true,
+      "artwork": "face-recognition",
+      "architecture": "Two Python scripts split enrollment and training from live recognition. A Haar cascade detects the face region in grayscale frames. OpenCV’s Local Binary Patterns Histograms (LBPH) recognizer learns labels from those crops, with NumPy supplying the training labels. SQLite associates a numeric label with a person’s name, a YAML file stores the trained model, and CSV stores attendance events.",
+      "workflow": "Enrollment creates a local identity record, collects grayscale face crops from the webcam, and retrains the model using all saved labeled samples. The recognition script loads the saved model, detects faces in new frames, and predicts the enrolled label. It shows the matching name or an unknown label in the camera overlay. For accepted matches, the attendance writer checks the current date before appending a name, date, and time.",
+      "tradeoffs": "This prototype stores its enrollment samples and model locally, so a deployment would need a clear consent process, controlled access, and a retention policy. Lighting, pose, and camera quality can change recognition behavior. I would evaluate accuracy on held-out samples and add safeguards against misleading matches before using it for attendance decisions."
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 18,
+    "fields": {
+      "title": "Sheesho — Full-Stack E-Commerce Platform",
+      "description": "A server-rendered Django storefront with category browsing, product details and reviews, a direct purchase form, customer-facing order history, and a separate staff workspace.",
+      "image": "",
+      "tech_stack": "Python, Django, SQLite, HTML5, CSS3",
+      "link": null,
+      "category": "Full-Stack Web",
+      "github_link": "https://github.com/nitindaswani/Sheesho",
+      "slug": "sheesho",
+      "short_title": "Sheesho",
+      "summary": "A Django storefront with direct ordering.",
+      "problem": "Build the core of an online shop with a clear path from discovery to an order. Customers need enough product information to decide what to buy, while staff need to update the catalogue without changing the storefront code.",
+      "approach": "The order stores the product name, product identifier, and price at the point of purchase. This snapshot preserves the historical order display when catalogue descriptions or prices change. Customer browsing and staff management share the model layer while having their own views and templates. I chose the direct-buy path to keep the MVP’s ordering logic small.",
+      "outcome": "The project connects registration and login, product discovery, user-facing ordering pages, and catalogue maintenance. It shows how Django’s ORM and templates can support the complete flow within a small server-rendered application.",
+      "featured": true,
+      "sort_order": 20,
+      "artwork": "sheesho",
+      "architecture": "Six Django apps separate the storefront, product management, orders, registration, login, and staff administration. SQLite stores the product catalogue, customer records, orders, and reviews. Product detail URLs use a product UUID, and Django templates render the catalogue, category filters, and reviews. Product image uploads are part of the staff workflow.",
+      "workflow": "A customer registers and confirms an email code, then signs in with the storefront login. Product browsing can be narrowed by category, and a product page shows the item and its reviews. The buy-now form creates a single-product order, records delivery details, and starts the order in a pending state. Staff use a separate login and views to create, update, and remove products and inspect incoming orders.",
+      "tradeoffs": "The prototype handles a single product per order. A larger shop would need order lines for multi-item purchases, decimal money fields, stock reservation, and a separate payment flow. Before deployment for real customers, I would also tighten order ownership and add tests for order isolation and duplicate submission."
+    }
+  },
+  {
+    "model": "core.project",
+    "pk": 20,
+    "fields": {
+      "title": "Personal Portfolio & \"Ask Nitin\" AI",
+      "description": "A database-backed Django portfolio with a Gemini assistant that answers questions about the projects. The rebuild keeps server-rendered pages and content editing in Django, and runs model calls in an internal FastAPI service.",
+      "image": "",
+      "tech_stack": "Python, Django, FastAPI, PostgreSQL, Gemini API, Server-Sent Events, Django Templates, Vanilla JavaScript",
+      "link": null,
+      "category": "Full-Stack Web / AI",
+      "github_link": "https://github.com/nitindaswani/Portfolio-old",
+      "slug": "ask-nitin",
+      "short_title": "Ask Nitin AI",
+      "summary": "A streaming Gemini assistant for the portfolio.",
+      "problem": "Make the portfolio useful to visitors who want technical follow-up answers after reading a case study. The assistant needs access to the same public content as the website and should let the reader see a reply as it arrives.",
+      "approach": "The original grounding used database project and skill records as model context. The rebuild preserves those sources and ranks individual case-study sections by question, with exact project title matching before broader term scoring. Short answers use a 160-token output cap, and completed starter answers can be reused briefly when the retrieved facts are unchanged.\n\nA per-visitor limit, bounded provider concurrency, and an explicit queue keep burst traffic within application limits. The assistant uses public portfolio records and renders model output as text.",
+      "outcome": "The legacy system streamed Gemini replies on PythonAnywhere. The local rebuild has streamed real Gemini replies through its Django and FastAPI path. A 100-client loopback test with a simulated provider verified streaming under load, per-visitor throttling, overload handling, and cancellation.",
+      "featured": true,
+      "sort_order": 30,
+      "artwork": "ask-nitin",
+      "architecture": "The original PythonAnywhere portfolio used Django Admin for six content models and generated replies directly inside Django. The current edition keeps Django as the public website, content store, and request boundary. Django reads PostgreSQL models, checks CSRF and visitor limits, and sends selected public facts to an internal FastAPI service. FastAPI calls Gemini and streams server-sent events back through Django. Vanilla JavaScript displays the events as conversational text.",
+      "workflow": "When someone opens Ask Nitin, the chat suggests questions about the portfolio. The most recent question drives retrieval, and earlier questions help identify the project in a follow-up. The browser appends the user’s message and fills an assistant bubble as text events arrive. A stop button cancels the stream, and a normal form can return the complete reply with JavaScript disabled.",
+      "tradeoffs": "The portfolio is small enough for term-based section retrieval and a short-lived in-memory FAQ cache. Broader content might benefit from a measured semantic retrieval layer and source links. Real production throughput depends on Gemini quota, the shared Redis budget, worker counts, and the deployed network."
+    }
+  },
+  {
+    "model": "core.experience",
+    "pk": 3,
+    "fields": {
+      "company": "Holiday Chacha Pvt. Ltd.",
+      "role": "IT Executive",
+      "duration": "Aug 2026–Present",
+      "location": "Jodhpur",
+      "description": "Website admin, functional testing of forms/booking workflows, defect reporting, SEO support via Google Search Console."
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": 5,
+    "fields": {
+      "degree": "MCA (AI & Data Science)",
+      "institution": "Manipal University Jaipur",
+      "duration": "2026–2028",
+      "status": "Online, in progress"
+    }
+  },
+  {
+    "model": "core.education",
+    "pk": 6,
+    "fields": {
+      "degree": "BCA",
+      "institution": "Lucky Institute of Professional Studies (JNVU-affiliated)",
+      "duration": "2023–2026",
+      "status": "Completed"
+    }
+  },
+  {
+    "model": "core.achievement",
+    "pk": 5,
+    "fields": {
+      "title": "Promptverse Prompt Engineering Hackathon",
+      "description": "Top 10 finalist. Volunteered on hackathon IT ops."
+    }
+  },
+  {
+    "model": "core.achievement",
+    "pk": 6,
+    "fields": {
+      "title": "Microsoft AI Bootcamp for Freshers",
+      "description": "Koenig Solutions / Microsoft Solutions Partner — Python, AI/ML, Azure, AI agents, context/memory for local LLMs."
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 53,
+    "fields": {
+      "name": "Python",
+      "category": "Languages",
+      "projects": [
+        16,
+        17,
+        18,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 54,
+    "fields": {
+      "name": "Django",
+      "category": "Web / Backend",
+      "projects": [
+        16,
+        18,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 55,
+    "fields": {
+      "name": "REST APIs",
+      "category": "Web / Backend",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 56,
+    "fields": {
+      "name": "OpenCV",
+      "category": "AI / CV",
+      "projects": [
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 57,
+    "fields": {
+      "name": "dlib",
+      "category": "AI / CV",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 58,
+    "fields": {
+      "name": "face_recognition",
+      "category": "AI / CV",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 59,
+    "fields": {
+      "name": "MediaPipe",
+      "category": "AI / CV",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 60,
+    "fields": {
+      "name": "Docker",
+      "category": "DevOps & Cloud",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 61,
+    "fields": {
+      "name": "Railway",
+      "category": "DevOps & Cloud",
+      "projects": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 62,
+    "fields": {
+      "name": "GitHub Actions",
+      "category": "DevOps & Cloud",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 63,
+    "fields": {
+      "name": "Gunicorn",
+      "category": "DevOps & Cloud",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 64,
+    "fields": {
+      "name": "PythonAnywhere",
+      "category": "DevOps & Cloud",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 65,
+    "fields": {
+      "name": "SQLite",
+      "category": "Databases",
+      "projects": [
+        17,
+        18,
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 66,
+    "fields": {
+      "name": "PostgreSQL",
+      "category": "Databases",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 67,
+    "fields": {
+      "name": "NumPy",
+      "category": "Data Science",
+      "projects": [
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 68,
+    "fields": {
+      "name": "Pandas",
+      "category": "Data Science",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 69,
+    "fields": {
+      "name": "scikit-learn",
+      "category": "Data Science",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 70,
+    "fields": {
+      "name": "Matplotlib",
+      "category": "Data Science",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 71,
+    "fields": {
+      "name": "Gemini API",
+      "category": "GenAI / LLMs",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 72,
+    "fields": {
+      "name": "Transformer Embeddings",
+      "category": "AI / NLP / Search",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 73,
+    "fields": {
+      "name": "Postman",
+      "category": "Tools",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 74,
+    "fields": {
+      "name": "SQL",
+      "category": "Languages",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 75,
+    "fields": {
+      "name": "JavaScript",
+      "category": "Languages",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 76,
+    "fields": {
+      "name": "HTML5",
+      "category": "Languages",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 77,
+    "fields": {
+      "name": "CSS3",
+      "category": "Languages",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 78,
+    "fields": {
+      "name": "Bash / Shell Scripting",
+      "category": "Languages",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 79,
+    "fields": {
+      "name": "Django REST Framework",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 80,
+    "fields": {
+      "name": "FastAPI",
+      "category": "Web / Backend",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 81,
+    "fields": {
+      "name": "Django ORM",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 82,
+    "fields": {
+      "name": "API Clients",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 83,
+    "fields": {
+      "name": "Authentication",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 84,
+    "fields": {
+      "name": "Class-Based Views",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 85,
+    "fields": {
+      "name": "Middleware",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 86,
+    "fields": {
+      "name": "Web Scraping",
+      "category": "Web / Backend",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 87,
+    "fields": {
+      "name": "OpenAI API (GPT)",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 88,
+    "fields": {
+      "name": "Llama",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 89,
+    "fields": {
+      "name": "Ollama",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 90,
+    "fields": {
+      "name": "Hugging Face",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 91,
+    "fields": {
+      "name": "LangChain",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 92,
+    "fields": {
+      "name": "LangGraph",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 93,
+    "fields": {
+      "name": "RAG Pipelines",
+      "category": "GenAI / LLMs",
+      "projects": [
+        20
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 94,
+    "fields": {
+      "name": "Document Chunking",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 95,
+    "fields": {
+      "name": "Vector Databases",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 96,
+    "fields": {
+      "name": "Tool Calling",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 97,
+    "fields": {
+      "name": "MCP (Model Context Protocol)",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 98,
+    "fields": {
+      "name": "Prompt Engineering",
+      "category": "GenAI / LLMs",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 99,
+    "fields": {
+      "name": "TensorFlow",
+      "category": "AI / CV",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 100,
+    "fields": {
+      "name": "Jupyter",
+      "category": "Data Science",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 101,
+    "fields": {
+      "name": "Sentence Transformers",
+      "category": "AI / NLP / Search",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 102,
+    "fields": {
+      "name": "txtai",
+      "category": "AI / NLP / Search",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 103,
+    "fields": {
+      "name": "Semantic Search",
+      "category": "AI / NLP / Search",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 104,
+    "fields": {
+      "name": "Streamlit",
+      "category": "AI / NLP / Search",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 105,
+    "fields": {
+      "name": "MySQL",
+      "category": "Databases",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 106,
+    "fields": {
+      "name": "Docker Compose",
+      "category": "DevOps & Cloud",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 107,
+    "fields": {
+      "name": "Git",
+      "category": "Tools",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 108,
+    "fields": {
+      "name": "GitHub",
+      "category": "Tools",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 109,
+    "fields": {
+      "name": "VS Code",
+      "category": "Tools",
+      "projects": []
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 110,
+    "fields": {
+      "name": "Haar Cascades",
+      "category": "AI / CV",
+      "projects": [
+        17
+      ]
+    }
+  },
+  {
+    "model": "core.skill",
+    "pk": 111,
+    "fields": {
+      "name": "LBPH",
+      "category": "AI / CV",
+      "projects": [
+        17
+      ]
+    }
+  }
+]

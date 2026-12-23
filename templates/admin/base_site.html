@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Portfolio studio{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-studio.css' %}">{% endblock %}
+{% block branding %}
+  <div id="site-name"><a href="{% url 'admin:index' %}"><span aria-hidden="true">n.</span> Portfolio studio</a></div>
+  {% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: nitindaswani-portfolio
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: nitindaswani.is-a.dev
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://nitindaswani.is-a.dev
+      - key: DJANGO_TRUST_HTTPS_PROXY
+        value: "1"
+      - key: DJANGO_HSTS_SECONDS
+        value: "31536000"
+      - key: SUPABASE_DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ASK_NITIN_TOKEN
+        generateValue: true
+      - key: ASK_NITIN_URL
+        value: http://127.0.0.1:8001/internal/ask/
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: nitindaswani-portfolio-cache
+          property: connectionString
+      - key: FORMSPREE_FORM_ID
+        sync: false
+  - type: keyvalue
+    name: nitindaswani-portfolio-cache
+    region: singapore
+    plan: free
+    ipAllowList: []
+    maxmemoryPolicy: noeviction

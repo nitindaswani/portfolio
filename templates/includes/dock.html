@@ -1,0 +1,20 @@
+<nav class="dock" aria-label="Desktop apps">
+  <a class="dock-app" href="{% url 'index' %}" {% if page == 'home' %}aria-current="page"{% endif %}>
+    <span class="dock-icon icon-home" aria-hidden="true"><i></i></span><span>Desktop</span>
+  </a>
+  <a class="dock-app" href="{% url 'projects' %}" {% if page == 'projects' %}aria-current="page"{% endif %}>
+    <span class="dock-icon icon-work" aria-hidden="true"><i></i></span><span>Projects</span>
+  </a>
+  <a class="dock-app" href="{% url 'terminal' %}" {% if page == 'terminal' %}aria-current="page"{% endif %}>
+    <span class="dock-icon icon-terminal" aria-hidden="true">&gt;_</span><span>Terminal</span>
+  </a>
+  <a class="dock-app" href="{% url 'ask' %}" {% if page == 'ask' %}aria-current="page"{% endif %}>
+    <span class="dock-icon icon-ask" aria-hidden="true"><i>···</i></span><span>Ask Nitin</span>
+  </a>
+  <a class="dock-app" href="{% url 'resume' %}" target="_blank" rel="noopener">
+    <span class="dock-icon icon-resume" aria-hidden="true"><i></i></span><span>Résumé</span>
+  </a>
+  <a class="dock-app" href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>
+    <span class="dock-icon icon-contact" aria-hidden="true"><i></i></span><span>Contact</span>
+  </a>
+</nav>

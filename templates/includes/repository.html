@@ -1,0 +1,5 @@
+{% if project.repository_url %}
+  <a class="repo-link" href="{{ project.repository_url }}" aria-label="{{ project.display_title }} source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+{% else %}
+  <span class="repo-link repo-pending">GitHub · Coming soon</span>
+{% endif %}

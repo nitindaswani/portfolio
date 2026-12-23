@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Reload this page · {{ profile_name }}{% endblock %}
+{% block content %}<section class="window panel-body"><h1>Reload this page<span>.</span></h1><p>The form expired. Open it again before submitting.</p><a class="text-link" href="{% url 'index' %}">Return to desktop</a></section>{% endblock %}

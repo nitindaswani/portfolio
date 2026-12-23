@@ -1,0 +1,30 @@
+{% extends "admin/index.html" %}
+{% load i18n %}
+{% block content %}
+  <div class="studio-intro">
+    <p>Update the public portfolio. Changes appear on the site when you save an entry.</p>
+    <a href="{% url 'index' %}">Open portfolio ↗</a>
+  </div>
+  <div class="studio-grid">
+    {% for app in app_list %}{% if app.app_label == "core" %}
+      {% for model in app.models %}
+        <section class="studio-card">
+          <h2>{% if model.admin_url %}<a href="{{ model.admin_url }}">{{ model.name }}</a>{% else %}{{ model.name }}{% endif %}</h2>
+          {% if model.object_name == "Project" %}<p>Edit case studies, featured order, and GitHub links.</p>
+          {% elif model.object_name == "Skill" %}<p>Organize skills and connect them to projects.</p>
+          {% elif model.object_name == "Experience" %}<p>Manage roles, dates, and responsibilities.</p>
+          {% elif model.object_name == "Education" %}<p>Update degrees, institutions, and status.</p>
+          {% elif model.object_name == "Achievement" %}<p>Add awards, training, and milestones.</p>
+          {% else %}<p>Manage dated entries in the portfolio journey.</p>{% endif %}
+          <div>
+            {% if model.admin_url %}<a class="studio-button" href="{{ model.admin_url }}">Manage</a>{% endif %}
+            {% if model.add_url %}<a class="studio-add" href="{{ model.add_url }}">+ Add</a>{% endif %}
+          </div>
+        </section>
+      {% endfor %}
+    {% endif %}{% endfor %}
+  </div>
+  {% for app in app_list %}{% if app.app_label != "core" %}
+    <p><a href="{{ app.app_url }}">{{ app.name }} ↗</a></p>
+  {% endif %}{% endfor %}
+{% endblock %}

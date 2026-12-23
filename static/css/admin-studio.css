@@ -1,0 +1,34 @@
+:root {
+  --studio-accent: #3049eb;
+  --studio-yellow: #ffdf62;
+}
+#header {
+  --header-bg: #242d9c;
+  --header-branding-color: #fff9e9;
+  --header-link-color: #fff9e9;
+}
+#site-name a { display: flex; align-items: center; gap: 10px; font-weight: 650; }
+#site-name a span {
+  background: var(--studio-yellow);
+  color: #161720;
+  border: 1px solid #161720;
+  padding: 1px 7px;
+  border-radius: 4px;
+  box-shadow: 2px 2px #161720;
+}
+.studio-intro { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.studio-intro p { margin: 0; }
+.studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin: 0 0 22px; }
+.studio-card {
+  background: var(--body-bg);
+  border: 1px solid var(--hairline-color);
+  border-left: 4px solid #8e9bfc;
+  border-radius: 5px;
+  padding: 14px;
+}
+.studio-card h2 { color: var(--body-fg); background: none; padding: 0; font-size: 1.05rem; font-weight: 650; margin: 0 0 7px; }
+.studio-card p { margin: 0 0 11px; min-height: 2.5em; }
+.studio-card div { display: flex; align-items: center; gap: 11px; }
+.studio-card .studio-button { background: var(--studio-accent); color: #fff; padding: 5px 9px; border-radius: 4px; }
+.studio-card .studio-button:hover { background: #2538a8; }
+.studio-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

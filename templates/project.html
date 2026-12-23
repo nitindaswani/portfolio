@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ project.display_title }} · {{ profile_name }}{% endblock %}
+{% block description %}{{ project.summary|default:project.description|truncatechars:155 }}{% endblock %}
+{% block social_title %}{{ project.display_title }} · {{ profile_name }}{% endblock %}
+{% block content %}
+  {% url 'projects' as back_url %}
+  <article class="window">
+    {% include "includes/window-bar.html" with label=project.slug tone="tone-lilac" back=back_url back_label="projects" %}
+    <div class="panel-body">
+      <div class="case-header">
+        <div>
+          <p class="eyebrow">{{ project.category }}</p>
+          <h1>{{ project.display_title }}<span>.</span></h1>
+          <p class="lead">{{ project.summary|default:project.description|truncatechars:250 }}</p>
+          <ul class="tags" aria-label="Technology stack">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
+          {% include "includes/repository.html" %}
+        </div>
+        <div class="case-art">{% include "includes/project-image.html" %}</div>
+      </div>
+      {% with project.case_study_sections as sections %}
+        <div class="case-body">
+          {% if sections %}
+            <nav class="case-contents" aria-label="In this case study">
+              <p>In this case study</p>
+              {% for anchor, heading, details in sections %}<a href="#{{ anchor }}">{{ heading }}</a>{% endfor %}
+            </nav>
+          {% endif %}
+          <div class="case-notes">
+            {% for anchor, heading, details in sections %}
+              <section id="{{ anchor }}"><h2>{{ heading }}</h2>{{ details|linebreaks }}</section>
+            {% empty %}
+              <section><h2>Overview</h2>{{ project.description|linebreaks }}</section>
+            {% endfor %}
+          </div>
+        </div>
+      {% endwith %}
+      <a class="text-link" href="{{ back_url }}">← All projects</a>
+    </div>
+  </article>
+{% endblock %}

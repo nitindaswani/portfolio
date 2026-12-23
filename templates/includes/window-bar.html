@@ -1,0 +1,6 @@
+<div class="window-bar {{ tone }}">
+  <span class="window-mark" aria-hidden="true"></span>
+  <span>{{ label }}</span>
+  {% if back %}<a class="window-back" href="{{ back }}" aria-label="Back to {{ back_label }}">←</a>
+  {% else %}<span class="window-grip" aria-hidden="true"></span>{% endif %}
+</div>

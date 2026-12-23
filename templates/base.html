@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile_name }} · Python Backend &amp; AI{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ profile_description }}{% endblock %}">
+  <meta name="theme-color" content="#3c50dc">
+  <meta property="og:title" content="{% block social_title %}{{ profile_name }} · Portfolio{% endblock %}">
+  <meta property="og:description" content="{{ profile_description }}">
+  {% if canonical_url %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ site_url }}{% static 'art/developer-avatar.webp' %}">
+  {% endif %}
+  <link rel="icon" href="{% static 'art/favicon.png' %}" type="image/png">
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% if page == 'home' %}home{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="menu-bar">
+    <div class="menu-inner">
+      <a class="brand" href="{% url 'index' %}" aria-label="Nitin Daswani’s desktop">
+        <span class="brand-mark" aria-hidden="true">n<span>.</span></span>
+        <span>nitin<span class="brand-suffix">.dev</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="{% url 'projects' %}" {% if page == 'projects' %}aria-current="page"{% endif %}>Work</a>
+        <a href="{% url 'about' %}" {% if page == 'about' %}aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'contact' %}" {% if page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+      </nav>
+      <div class="menu-location"><span aria-hidden="true"></span> Jodhpur, IN</div>
+    </div>
+  </header>
+  <main id="main" class="desktop{% if page != 'home' %} desktop-page{% endif %}" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/dock.html" %}
+  <footer class="site-footer">
+    <span>© {% now "Y" %} {{ profile_name }}</span>
+    <div><a href="{{ github_profile }}">GitHub ↗</a><a href="{{ linkedin_profile }}">LinkedIn ↗</a></div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

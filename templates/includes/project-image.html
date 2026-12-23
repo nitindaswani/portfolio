@@ -1,0 +1,10 @@
+{% load static %}
+{% if project.image %}
+  <img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.display_title }}" width="430" height="430" loading="lazy" decoding="async">
+{% elif project.artwork %}
+  {% with "art/"|add:project.artwork|add:".webp" as asset %}
+    <img src="{% static asset %}" alt="" width="430" height="430" loading="lazy" decoding="async">
+  {% endwith %}
+{% else %}
+  <span class="project-placeholder" aria-hidden="true">&lt;/&gt;</span>
+{% endif %}

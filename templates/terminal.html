@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Terminal · {{ profile_name }}{% endblock %}
+{% block content %}
+  {% url 'index' as desktop_url %}
+  <section class="window">
+    {% include "includes/window-bar.html" with label="guest@nitin:~" tone="tone-mint" back=desktop_url back_label="desktop" %}
+    <div class="panel-body terminal-panel">
+      <h1>Terminal<span>.</span></h1>
+      <p>Explore the portfolio with commands. Type <code>help</code> to get started.</p>
+      <noscript><p>Use the <a href="{% url 'projects' %}">projects</a>, <a href="{% url 'about' %}">about</a>, and <a href="{% url 'contact' %}">contact</a> links to explore.</p></noscript>
+      <div class="terminal-screen" data-terminal hidden>
+        <div class="terminal-output" role="log" aria-live="polite">
+          <p>Portfolio terminal ready.</p>
+        </div>
+        <form class="terminal-form">
+          <label for="command">guest@nitin:~$</label>
+          <input id="command" name="command" maxlength="120" autocomplete="off" spellcheck="false" aria-label="Terminal command">
+          <button class="button button-mint" type="submit">Run</button>
+        </form>
+      </div>
+      {{ skill_names|json_script:"terminal-skills" }}
+      <nav aria-label="Terminal destinations" class="terminal-destinations">
+        <a data-destination="hero" href="{% url 'index' %}#hero">Desktop</a>
+        <a data-destination="story" href="{% url 'about' %}">About</a>
+        <a data-destination="experience" href="{% url 'about' %}#experience">Experience</a>
+        <a data-destination="skills" href="{% url 'about' %}#skills">Skills</a>
+        <a data-destination="projects" href="{% url 'projects' %}">Projects</a>
+        <a data-destination="education" href="{% url 'about' %}#education">Education</a>
+        <a data-destination="achievements" href="{% url 'about' %}#achievements">Achievements</a>
+        <a data-destination="ask-nitin" href="{% url 'ask' %}">Ask Nitin</a>
+        <a data-destination="contact" href="{% url 'contact' %}">Contact</a>
+        <a data-destination="resume" href="{% url 'resume' %}" target="_blank" rel="noopener">Résumé <span class="visually-hidden">(opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/terminal.js' %}" defer></script>{% endblock %}

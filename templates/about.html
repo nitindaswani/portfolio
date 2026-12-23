@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}About · {{ profile_name }}{% endblock %}
+{% block content %}
+  {% url 'index' as desktop_url %}
+  <section class="window">
+    {% include "includes/window-bar.html" with label="profile.md" tone="tone-mint" back=desktop_url back_label="desktop" %}
+    <div class="panel-body">
+      <h1>About me<span>.</span></h1>
+      <p class="lead">I’m Nitin, a Python backend developer working with Django, computer vision, and AI.</p>
+      <a class="button button-yellow" href="{% url 'resume' %}" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      {% include "includes/journey.html" %}
+    </div>
+  </section>
+{% endblock %}

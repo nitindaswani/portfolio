@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Ask Nitin · {{ profile_name }}{% endblock %}
+{% block content %}
+  {% url 'index' as desktop_url %}
+  <section class="window assistant-window">
+    {% include "includes/window-bar.html" with label="ask-nitin" tone="tone-lilac" back=desktop_url back_label="desktop" %}
+    <div class="assistant-header">
+      <div class="assistant-identity">
+        <span class="assistant-avatar assistant-avatar-large"><img src="{% static 'art/developer-avatar.webp' %}" alt="" width="52" height="52"></span>
+        <div>
+          <h1>Ask Nitin<span>.</span></h1>
+          <p>AI guide to Nitin’s background, work, and public profiles</p>
+        </div>
+      </div>
+      <button class="button button-paper assistant-reset" type="button" data-reset hidden>New chat</button>
+    </div>
+    <form method="post" action="{% url 'ask' %}" data-ask-form data-endpoint="{% url 'ask_nitin' %}" class="assistant-form">
+      {% csrf_token %}
+      <div id="conversation" class="chat-log" role="region" aria-label="Conversation transcript" tabindex="0">
+        <p class="chat-divider" aria-hidden="true"><span>Conversation</span></p>
+        <div class="chat-line" data-intro>
+          <span class="chat-avatar chat-avatar-bot" aria-hidden="true">N</span>
+          <div class="chat-message">
+            <strong>Ask Nitin</strong>
+            <p>Hey! I’m Nitin’s portfolio assistant. Ask me about his background, what he’s built, or how to reach him.</p>
+          </div>
+        </div>
+        {% if reply %}
+          <div class="chat-line chat-line-user" data-server-message>
+            <span class="chat-avatar chat-avatar-user" aria-hidden="true">Y</span>
+            <div class="chat-message"><strong>You</strong><p>{{ form.cleaned_data.question }}</p></div>
+          </div>
+          <div class="chat-line" data-server-message>
+            <span class="chat-avatar chat-avatar-bot" aria-hidden="true">N</span>
+            <div class="chat-message"><strong>Ask Nitin</strong><p>{{ reply }}</p></div>
+          </div>
+        {% endif %}
+      </div>
+      <div class="assistant-composer">
+        <div class="suggestions" aria-label="Suggested questions" hidden>
+          <button type="button" data-question="How does VisionVote verify voters?">How does VisionVote verify voters?</button>
+          <button type="button" data-question="Where did Nitin study?">Where did Nitin study?</button>
+          <button type="button" data-question="How can I contact Nitin?">How can I contact Nitin?</button>
+        </div>
+        <label class="visually-hidden" for="{{ form.question.id_for_label }}">Your question</label>
+        {{ form.question.errors }}
+        <div class="chat-compose">
+          {{ form.question }}
+          <button class="button button-yellow" type="submit">Send <span aria-hidden="true">↗</span></button>
+          <button class="button button-paper" type="button" data-cancel hidden>Stop</button>
+        </div>
+        <div class="assistant-footer">
+          <p class="form-status" role="status" data-chat-status>{{ error }}</p>
+          <nav class="assistant-source-links" aria-label="Nitin’s public sources">
+            <a href="{% url 'resume' %}" target="_blank" rel="noopener">Résumé</a>
+            <a href="{{ github_profile }}">GitHub</a>
+            <a href="{{ linkedin_profile }}">LinkedIn</a>
+            <a href="{% url 'contact' %}">Contact</a>
+          </nav>
+        </div>
+        <p role="status" class="visually-hidden" data-chat-announcement></p>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/ask.js' %}" defer></script>{% endblock %}

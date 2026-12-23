@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Contact · {{ profile_name }}{% endblock %}
+{% block content %}
+  {% url 'index' as desktop_url %}
+  <section class="window">
+    {% include "includes/window-bar.html" with label="contact" tone="tone-pink" back=desktop_url back_label="desktop" %}
+    <div class="panel-body contact-panel">
+      <h1>Get in touch<span>.</span></h1>
+      <p class="lead">Have a role, collaboration, or project question? Send me a message.</p>
+      <div class="contact-layout">
+        <form class="contact-form" method="post" action="{% url 'contact' %}">
+          {% csrf_token %}
+          {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+          {{ form.non_field_errors }}
+          {% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+          {% if configured %}
+            <button class="button button-yellow" type="submit">Send message <span aria-hidden="true">↗</span></button>
+          {% else %}
+            <p class="notice">Use the email link to send a message while the form is offline.</p>
+          {% endif %}
+        </form>
+        <aside class="contact-links" aria-label="Contact links">
+          <a href="mailto:{{ profile_email }}">Email Nitin <span aria-hidden="true">↗</span></a>
+          <a href="tel:{{ profile_phone }}">{{ profile_phone_display }} <span aria-hidden="true">↗</span></a>
+          <a href="{{ whatsapp_profile }}" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+          <a href="{{ linkedin_profile }}">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="{{ github_profile }}">GitHub <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+{% endblock %}

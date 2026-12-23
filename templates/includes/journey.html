@@ -1,0 +1,48 @@
+<div class="profile-grid">
+  <section id="skills" aria-labelledby="skills-title">
+    <h3 id="skills-title">Skills</h3>
+    {% regroup skills by category as skill_groups %}
+    {% for group in skill_groups %}
+      <section class="skill-group">
+        <h4>{{ group.grouper }}</h4>
+        <ul class="tags">{% for skill in group.list %}<li>{{ skill.name }}</li>{% endfor %}</ul>
+      </section>
+    {% empty %}<p>Skills are coming soon.</p>{% endfor %}
+  </section>
+  <div class="career">
+    <section id="experience" aria-labelledby="experience-title">
+      <h3 id="experience-title">Experience</h3>
+      {% for entry in experiences %}
+        <article class="record">
+          <h4>{{ entry.role }} · {{ entry.company }}</h4>
+          <p class="record-meta">{{ entry.duration }}{% if entry.location %} · {{ entry.location }}{% endif %}</p>
+          {{ entry.description|linebreaks }}
+        </article>
+      {% empty %}<p>Experience details are coming soon.</p>{% endfor %}
+    </section>
+    <section id="education" aria-labelledby="education-title">
+      <h3 id="education-title">Education</h3>
+      {% for entry in education %}
+        <article class="record">
+          <h4>{{ entry.degree }}</h4>
+          <p>{{ entry.institution }}</p>
+          <p class="record-meta">{{ entry.duration }} · {{ entry.status }}</p>
+        </article>
+      {% empty %}<p>Education details are coming soon.</p>{% endfor %}
+    </section>
+    {% if timeline %}
+      <section id="journey" aria-labelledby="journey-title">
+        <h3 id="journey-title">Journey</h3>
+        {% for entry in timeline %}
+          <article class="record"><h4>{{ entry.title }}</h4><p class="record-meta">{{ entry.date }}</p>{{ entry.description|linebreaks }}</article>
+        {% endfor %}
+      </section>
+    {% endif %}
+    <section id="achievements" aria-labelledby="achievements-title">
+      <h3 id="achievements-title">Achievements</h3>
+      {% for entry in achievements %}
+        <article class="record"><h4>{{ entry.title }}</h4>{{ entry.description|linebreaks }}</article>
+      {% empty %}<p>Achievement details are coming soon.</p>{% endfor %}
+    </section>
+  </div>
+</div>
