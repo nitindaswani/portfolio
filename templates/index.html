@@ -17,7 +17,10 @@
         </div>
         <div class="portrait-column">
           <figure class="portrait">
-            <img src="{% static 'art/developer-avatar.webp' %}" alt="Comic-style avatar of a developer holding a laptop" width="640" height="640" fetchpriority="high">
+            <img src="{% static 'art/developer-avatar.webp' %}"
+                 srcset="{% static 'art/developer-avatar-small.webp' %} 256w, {% static 'art/developer-avatar.webp' %} 640w"
+                 sizes="(max-width: 355px) 85px, (max-width: 525px) 112px, 335px"
+                 alt="Comic-style avatar of a developer holding a laptop" width="640" height="640" fetchpriority="high">
           </figure>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import re
+from datetime import UTC, datetime
 
 import httpx
 from django.conf import settings
@@ -7,7 +8,9 @@ from django.db.models import Q
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.cache import cache_control
+from django.views.decorators.gzip import gzip_page
+from django.views.decorators.http import condition, require_http_methods
 
 from .assistant import allowed, ask_once
 from .forms import AskForm, ContactForm
@@ -32,6 +35,7 @@ def journey_context():
     }
 
 
+@gzip_page
 def index(request):
     return render(request, "index.html", {
         **journey_context(),
@@ -40,6 +44,7 @@ def index(request):
     })
 
 
+@gzip_page
 def project_list(request):
     projects = projects_in_order()
     categories = Project.objects.order_by("category").values_list("category", flat=True).distinct()
@@ -64,24 +69,35 @@ def project_list(request):
     })
 
 
+@gzip_page
 def project_detail(request, slug):
     project = get_object_or_404(Project, slug=slug)
     return render(request, "project.html", {"project": project, "page": "projects"})
 
 
+@gzip_page
 def about(request):
     return render(request, "about.html", {**journey_context(), "page": "about"})
 
 
+RESUME_PATH = settings.BASE_DIR / "static" / "files" / "Nitin_Daswani_Resume.pdf"
+
+
+def resume_modified(request):
+    return datetime.fromtimestamp(RESUME_PATH.stat().st_mtime, tz=UTC)
+
+
+@cache_control(public=True, max_age=3600)
+@condition(last_modified_func=resume_modified)
 def resume(request):
-    filename = "Nitin_Daswani_Resume.pdf"
     return HttpResponse(
-        (settings.BASE_DIR / "static" / "files" / filename).read_bytes(),
+        RESUME_PATH.read_bytes(),
         content_type="application/pdf",
-        headers={"Content-Disposition": f'inline; filename="{filename}"'},
+        headers={"Content-Disposition": f'inline; filename="{RESUME_PATH.name}"'},
     )
 
 
+@gzip_page
 def terminal(request):
     return render(request, "terminal.html", {
         "page": "terminal", "skill_names": list(Skill.objects.values_list("name", flat=True)),

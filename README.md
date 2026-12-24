@@ -47,7 +47,7 @@ Django tests use a temporary PostgreSQL database, so the local user must be allo
 
 ## Production with Supabase
 
-Set `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, and `SITE_URL` on the Django host. Configure `SUPABASE_DATABASE_URL` with the direct PostgreSQL URL or Supabase’s IPv4 session pooler URL for a persistent server. Use `sslmode=verify-full` and a trust source such as `sslrootcert=system` where the installed libpq and system trust support it, or provide the Supabase CA with `sslrootcert`. Django uses its ORM and migrations through that connection. [Supabase PostgreSQL connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
+Set `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, and `SITE_URL` on the Django host. Configure `SUPABASE_DATABASE_URL` with the direct PostgreSQL URL or Supabase’s IPv4 session pooler URL for a persistent server. The Render container includes the public Supabase CA at `/app/portfolio_project/supabase-ca.crt`. Append `?sslmode=verify-full&sslrootcert=/app/portfolio_project/supabase-ca.crt` to the connection URL. Django uses its ORM and migrations through that connection. [Supabase PostgreSQL connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres)
 
 For a dedicated portfolio Supabase project, disable the Data API before running Django’s migrations. This application accesses PostgreSQL from the server. [Supabase Data API settings](https://supabase.com/docs/guides/api/securing-your-api#disable-the-data-api)
 
