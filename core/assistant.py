@@ -22,7 +22,12 @@ logger = logging.getLogger(__name__)
 
 def visitor_ip(request):
     peer = request.META.get("REMOTE_ADDR", "")
-    claimed = request.META.get("HTTP_X_REAL_IP", "") if peer in settings.TRUSTED_PROXY_IPS else ""
+    claimed = ""
+    if peer in settings.TRUSTED_PROXY_IPS:
+        claimed = request.META.get("HTTP_X_REAL_IP", "")
+    elif settings.TRUST_RENDER_EDGE:
+        # Render's public edge supplies this single address and rejects client copies.
+        claimed = request.META.get("HTTP_CF_CONNECTING_IP", "")
     for candidate in (claimed, peer):
         try:
             return ip_address(candidate).compressed

@@ -129,6 +129,7 @@ ASK_NITIN_URL = environment.get("ASK_NITIN_URL", "")
 ASK_NITIN_TOKEN = environment.get("ASK_NITIN_TOKEN", "")
 ASK_VISITOR_LIMIT = int(environment.get("ASK_VISITOR_LIMIT", "20"))
 TRUSTED_PROXY_IPS = env_list("DJANGO_TRUSTED_PROXY_IPS")
+TRUST_RENDER_EDGE = not DEBUG and environment.get("RENDER") == "true"
 FORMSPREE_FORM_ID = environment.get("FORMSPREE_FORM_ID", "")
 CSRF_FAILURE_VIEW = "core.views.csrf_failure"
 

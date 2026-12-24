@@ -122,15 +122,31 @@ class PortfolioTests(TestCase):
             self.assertEqual(response["Retry-After"], "10")
 
     @override_settings(ASK_NITIN_URL="http://assistant.test/internal/ask/", ASK_NITIN_TOKEN="test", ASK_VISITOR_LIMIT=1,
-                       TRUSTED_PROXY_IPS=[])
+                       TRUSTED_PROXY_IPS=[], TRUST_RENDER_EDGE=False)
     async def test_forwarded_headers_cannot_reset_visitor_budget(self):
         first = await self.async_client.post("/api/ask/", QUESTION, content_type="application/json")
         self.assertTrue(first.streaming)
         second = await self.async_client.post(
             "/api/ask/", QUESTION, content_type="application/json",
-            headers={"X-Real-IP": "192.0.2.75", "X-Forwarded-For": "192.0.2.75"},
+            headers={"X-Real-IP": "192.0.2.75", "X-Forwarded-For": "192.0.2.75",
+                     "CF-Connecting-IP": "192.0.2.75"},
         )
         self.assertEqual(second.status_code, 429)
+
+    @override_settings(ASK_VISITOR_LIMIT=1, TRUSTED_PROXY_IPS=[], TRUST_RENDER_EDGE=True)
+    async def test_render_rate_limits_each_edge_client(self):
+        for visitor in ("192.0.2.75", "192.0.2.76"):
+            response = await self.async_client.post(
+                "/api/ask/", {"query": "What is the weather in Paris?"},
+                content_type="application/json", headers={"CF-Connecting-IP": visitor},
+            )
+            self.assertTrue(response.streaming)
+        repeated = await self.async_client.post(
+            "/api/ask/", {"query": "What is the weather in Paris?"},
+            content_type="application/json",
+            headers={"CF-Connecting-IP": "192.0.2.75", "X-Forwarded-For": "192.0.2.77"},
+        )
+        self.assertEqual(repeated.status_code, 429)
 
     @override_settings(ASK_NITIN_URL="http://assistant.test/internal/ask/", ASK_NITIN_TOKEN="test")
     async def test_quota_and_upstream_metadata_are_safe(self):
