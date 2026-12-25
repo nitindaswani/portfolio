@@ -1,8 +1,8 @@
 {% if project.repository_url %}
-  <a class="repo-link" href="{{ project.repository_url }}" aria-label="{{ project.display_title }} source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+  <a class="repo-link" href="{{ project.repository_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.display_title }} source on GitHub">GitHub <span aria-hidden="true">↗</span></a>
 {% else %}
   <span class="repo-link repo-pending">GitHub · Coming soon</span>
 {% endif %}
 {% if project.link %}
-  <a class="repo-link" href="{{ project.link }}" aria-label="{{ project.display_title }} live demo">Live demo <span aria-hidden="true">↗</span></a>
+  <a class="repo-link" href="{{ project.link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.display_title }} live demo">Live demo <span aria-hidden="true">↗</span></a>
 {% endif %}

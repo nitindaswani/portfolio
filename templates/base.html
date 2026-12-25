@@ -40,7 +40,7 @@
   {% include "includes/dock.html" %}
   <footer class="site-footer">
     <span>© {% now "Y" %} {{ profile_name }}</span>
-    <div><a href="{{ github_profile }}">GitHub ↗</a><a href="{{ linkedin_profile }}">LinkedIn ↗</a></div>
+    <div><a href="{{ github_profile }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="{{ linkedin_profile }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
   </footer>
   {% block scripts %}{% endblock %}
 </body>

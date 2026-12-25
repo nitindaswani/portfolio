@@ -54,8 +54,8 @@
           <p class="form-status" role="status" data-chat-status>{{ error }}</p>
           <nav class="assistant-source-links" aria-label="Nitin’s public sources">
             <a href="{% url 'resume' %}" target="_blank" rel="noopener">Résumé</a>
-            <a href="{{ github_profile }}">GitHub</a>
-            <a href="{{ linkedin_profile }}">LinkedIn</a>
+            <a href="{{ github_profile }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="{{ linkedin_profile }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="{% url 'contact' %}">Contact</a>
           </nav>
         </div>
