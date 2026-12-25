@@ -3,3 +3,6 @@
 {% else %}
   <span class="repo-link repo-pending">GitHub · Coming soon</span>
 {% endif %}
+{% if project.link %}
+  <a class="repo-link" href="{{ project.link }}" aria-label="{{ project.display_title }} live demo">Live demo <span aria-hidden="true">↗</span></a>
+{% endif %}

@@ -13,7 +13,7 @@
           <h1>{{ project.display_title }}<span>.</span></h1>
           <p class="lead">{{ project.summary|default:project.description|truncatechars:250 }}</p>
           <ul class="tags" aria-label="Technology stack">{% for item in project.stack %}<li>{{ item }}</li>{% endfor %}</ul>
-          {% include "includes/repository.html" %}
+          {% include "includes/project-links.html" %}
         </div>
         <div class="case-art">{% include "includes/project-image.html" %}</div>
       </div>

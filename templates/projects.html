@@ -22,7 +22,7 @@
               <h2>{% if project.slug %}<a href="{% url 'project_detail' project.slug %}">{{ project.display_title }} <span aria-hidden="true">↗</span></a>{% else %}{{ project.display_title }}{% endif %}</h2>
               <p>{{ project.summary|default:project.description|truncatechars:155 }}</p>
               <ul class="tags">{% for item in project.stack|slice:":4" %}<li>{{ item }}</li>{% endfor %}</ul>
-              {% include "includes/repository.html" %}
+              {% include "includes/project-links.html" %}
             </div>
           </article>
         {% empty %}<p class="empty">No projects match these filters. Try a different keyword or category.</p>{% endfor %}
